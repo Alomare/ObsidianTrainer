@@ -2,7 +2,7 @@
 
 New, changed or removed options, one line each, brief and direct. A release's section becomes its release notes.
 
-## Next
+## 1.17.0
 
 - Changed: Merged the Weapons and Vehicles pages into one Gear page.
 - Changed: Moved Lives, Infinite respawns, Auto-respawn and No game over from Mission to Player.

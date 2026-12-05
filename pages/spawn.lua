@@ -11,8 +11,8 @@ local BLAST_POWER, BLAST_RADIUS = 500, 8
 -- A missile starts this many metres over the cursor and flies straight down.
 local MISSILE_HEIGHT = 25
 local MISSILES = {
-	{ id = "air_support_missile", key = "missile_air_support" },
-	{ id = "launcher_missile", key = "missile_launcher" },
+	{ id = "air_support_missile", stratagem = "stratagem_close_air_support" },
+	{ id = "launcher_missile", stratagem = "stratagem_missile_launcher" },
 }
 
 local where, amount = "ahead", 1
@@ -113,7 +113,7 @@ return function(page)
 	if world.projectile and world.PROJECTILES then
 		local choices = {}
 		for _, m in ipairs(MISSILES) do
-			if world.PROJECTILES[m.id] then choices[#choices + 1] = { id = m.id, label = t(m.key) } end
+			if world.PROJECTILES[m.id] then choices[#choices + 1] = { id = m.id, label = catalog.text(m.stratagem) } end
 		end
 		page:choice(t("missile_kind"), {
 			choices = choices, default = "air_support_missile", help = U.help("missile_kind"),

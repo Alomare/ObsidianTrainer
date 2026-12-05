@@ -412,9 +412,9 @@
   "ignore_slow": "Ignore slowdowns",
   "ignore_slow_help": "Water, snow, barbed wire, poison, shocks and heavy loads no longer slow the player down.",
   "aim_move_speed": "Move speed while aiming",
-  "aim_move_speed_help": "How fast the player moves while aiming or firing, as a factor of the weapon's aiming speed. Above zero, weapons that hold the player in place can be walked with. Zero is the weapon's own.",
+  "aim_move_speed_help": "How fast the player moves while aiming or firing, as a factor of the weapon's aiming speed. Above zero, weapons that hold the player in place can be walked with. Zero keeps the weapon's speed.",
   "reload_move_speed": "Move speed while reloading",
-  "reload_move_speed_help": "How fast the player moves while reloading, as a factor. Above zero, weapons that hold the player in place can be reloaded on the move. Zero is the weapon's own.",
+  "reload_move_speed_help": "How fast the player moves while reloading, as a factor. Above zero, weapons that hold the player in place can be reloaded on the move. Zero keeps the weapon's speed.",
   "infinite_ammo": "Infinite ammo",
   "infinite_ammo_help": "Weapons fire without spending ammunition.",
   "infinite_respawns": "Infinite respawns (alone)",
@@ -1003,8 +1003,6 @@
   "status_cursor_help": "Puts a status effect on every enemy within 8 meters of the mouse cursor.",
   "missile_kind": "Missile",
   "missile_kind_help": "The missile the next row fires.",
-  "missile_air_support": "Close Air Support",
-  "missile_launcher": "Commando",
   "missile_cursor": "Missile at the cursor",
   "missile_cursor_help": "Drops a homing missile onto the mouse cursor. The missile turns toward enemies nearby, and the explosion hurts players in range too."
 }
