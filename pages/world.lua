@@ -1,10 +1,7 @@
--- World: time, camera, HUD and the look of the mission.
+-- World: time, camera, HUD, the look of the mission and sound.
 local U = obsidian.module("pages/ui")
 local api, t = U.api, U.t
 local world = api.world
-
-local BLAST_POWER, BLAST_RADIUS = 500, 8
-local blast = { power = BLAST_POWER, radius = BLAST_RADIUS }
 
 local FOG = {
 	{ id = false, key = "tint_planet" },
@@ -123,13 +120,4 @@ return function(page)
 	volume(page, "volume_sfx", "sfx_master")
 	volume(page, "volume_voices", "vo_master")
 	volume(page, "volume_music", "music_master")
-
-	page:header(t("blast"))
-	page:number(t("blast_power"), { min = 10, max = 20000, step = 50, default = BLAST_POWER, help = U.help("blast_power"), get = function() return blast.power end, set = function(v) blast.power = v end })
-	page:number(t("blast_radius"), { min = 1, max = 30, step = 1, default = BLAST_RADIUS, help = U.help("blast_radius"), get = function() return blast.radius end, set = function(v) blast.radius = v end })
-	page:action(t("blast_cursor"), function()
-		local ok, why = world.explode(world.cursor(), blast.power, blast.radius)
-		if ok then return t("done") end
-		return U.why(why)
-	end, { enabled = U.in_mission, help = U.help("blast_cursor") })
 end

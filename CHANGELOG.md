@@ -2,6 +2,18 @@
 
 New, changed or removed options, one line each, brief and direct. A release's section becomes its release notes.
 
+## Next
+
+- Changed: Merged the Weapons and Vehicles pages into one Gear page.
+- Changed: Moved Lives, Infinite respawns, Auto-respawn and No game over from Mission to Player.
+- Changed: Moved the rows that spawn enemies, groups, waves, encounters and patrols from Enemies to Spawn, and the explosion rows from World to Spawn. Spawn no longer repeats the flare rows of Stratagems.
+- New: Added Immunities to Player, which keep chosen kinds of status effects off the player through respawns.
+- New: Added Clear status effects to Player, which ends every status effect at once.
+- New: Added Sprint speed to Player.
+- New: Added Extra perk to Gear, which adds perks on top of the one worn, and Remove extra perks.
+- New: Added Status at the cursor to Enemies, which puts a status effect on the enemies under the mouse cursor.
+- New: Added Missile at the cursor to Spawn, which drops a homing missile of Close Air Support or the Commando.
+
 ## 1.16.1
 
 - New: texts in every language for the new answers of Obsidian API 1.52.0 (no such unit, too far away, already aboard).

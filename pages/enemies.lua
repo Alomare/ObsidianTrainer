@@ -1,41 +1,22 @@
--- Enemies: stopping them, getting rid of them, bringing more.
+-- Enemies: how they behave, how hard the mission pushes, statuses on them, getting rid of them. Bringing
+-- more is on the Spawn page.
 local U = obsidian.module("pages/ui")
 local api, t = U.api, U.t
 local enemies, catalog = api.enemies, api.catalog
 
-local amount, where = 1, "ahead"
+-- A status on every enemy within STATUS_RADIUS metres of the cursor, as a weapon carries it.
+local STATUS_RADIUS = 8
 
-local FACTIONS = { { id = "bugs", key = "faction_bugs" }, { id = "cyborgs", key = "faction_cyborgs" }, { id = "illuminates", key = "faction_illuminates" } }
-
--- A map packed far past what the game ever puts on it can take the mission down, so spawning stops
--- short of that.
-local function if_room(run)
-	return function()
-		if enemies.room() < 1 then return U.why("map_full") end
-		return run()
-	end
-end
-
-local function spawn_list(faction)
-	return function(page)
-		page:choice(t("spawn_where"), {
-			choices = { { id = "ahead", label = t("where_ahead") }, { id = "cursor", label = t("where_cursor") } },
-			default = "ahead", help = U.help("spawn_where"),
-			get = function() return where end,
-			set = function(v) where = v end,
-		})
-		page:number(t("spawn_amount"), { min = 1, max = 30, step = 1, default = 1, help = U.help("spawn_amount"), get = function() return amount end, set = function(v) amount = v end })
-		for _, enemy in ipairs(catalog.enemies(faction)) do
-			if not enemy.boss and enemies.available(enemy) then
-				page:action(enemy.name, if_room(function()
-					local room = enemies.room()
-					local ok, why = enemies.spawn(enemy.key, math.min(amount, room), where ~= "ahead" and where or nil)
-					if not ok then return U.why(why) end
-					if amount > room then return t("spawned_some", room) end
-					return t("done")
-				end))
-			end
-		end
+local function status_at_cursor(page)
+	for _, name in ipairs(catalog.status_templates()) do
+		page:action(catalog.text(name), function()
+			local pos = api.world.cursor()
+			if not pos then return U.why("no_position") end
+			local list = enemies.near(STATUS_RADIUS, pos)
+			if #list == 0 then return U.why("no_enemy_here") end
+			for _, e in ipairs(list) do enemies.apply_status(e, name) end
+			return t("done")
+		end)
 	end
 end
 
@@ -80,20 +61,6 @@ local function armor_at_cursor()
 	return table.concat(lines, "\n")
 end
 
-local function group_list(page)
-	for _, key in ipairs(catalog.enemy_groups()) do
-		page:action(catalog.text(key), if_room(U.act(enemies.spawn_group, key)), { enabled = U.host_only })
-	end
-end
-
-local function wave_list(page)
-	local names = enemies.waves()
-	if #names == 0 then page:label(t("no_waves")) end
-	for _, name in ipairs(names) do
-		page:action(catalog.text(name), if_room(U.act(enemies.force_wave, name)), { enabled = U.host_only })
-	end
-end
-
 return function(page)
 	page:label(function() return t("enemy_count", enemies.count()) end)
 	page:header(t("control"))
@@ -115,6 +82,9 @@ return function(page)
 		})
 	end
 	if api.gear.hurts then page:action(t("enemy_armor_cursor"), armor_at_cursor, { help = U.help("enemy_armor_cursor") }) end
+	if enemies.apply_status and catalog.status_templates then
+		page:page(t("status_cursor"), status_at_cursor, { enabled = U.in_mission, help = U.help("status_cursor") })
+	end
 
 	page:header(t("pressure"))
 	U.effect_number(page, "max_enemies", "enemy_cap", { off = 16, min = 1, max = enemies.MAX_CAP, step = 1, enabled = U.host_only })
@@ -126,13 +96,4 @@ return function(page)
 	U.action(page, "kill_all", enemies.kill_all)
 	U.action(page, "kill_near", enemies.kill_near, 20)
 	U.action(page, "despawn_all", enemies.despawn_all)
-
-	page:header(t("bring"))
-	for _, f in ipairs(FACTIONS) do
-		page:page(t("spawn_faction", t(f.key)), spawn_list(f.id), { help = U.help("spawn_faction") })
-	end
-	page:page(t("spawn_group"), group_list, { help = U.help("spawn_group") })
-	page:page(t("spawn_wave"), wave_list, { help = U.help("spawn_wave") })
-	U.action(page, "call_encounter", enemies.call_encounter)
-	U.action(page, "add_patrol", enemies.add_patrol)
 end

@@ -2,9 +2,8 @@
 local t = obsidian.text
 local api = obsidian.import("obsidian.api")
 local player = obsidian.module("pages/player")
-local weapons = obsidian.module("pages/weapons")
+local gear = obsidian.module("pages/gear")
 local stratagems = obsidian.module("pages/stratagems")
-local vehicles = obsidian.module("pages/vehicles")
 local bots = obsidian.module("pages/bots")
 local custom = obsidian.module("pages/custom")
 local spawn = obsidian.module("pages/spawn")
@@ -42,9 +41,8 @@ end
 
 obsidian.after_startup(function()
 	page("page_player", player, "player")
-	page("page_weapons", weapons, "weapons")
+	page("page_gear", gear, "weapons")
 	page("page_stratagems", stratagems, "stratagems")
-	page("page_vehicles", vehicles, "vehicles")
 	-- Bot orders and gear came with Obsidian API 1.10, with api.music.
 	if api.music then page("page_bots", bots, icon("bots", "player")) end
 	page("page_spawn", spawn, "spawn")
